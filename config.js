@@ -8,7 +8,7 @@ var FORM = {
 var JATAH = { grup: 5, sektor: 2 };
 
 // Ubah menjadi false untuk menutup pemilihan
-var DIBUKA = true;
+var DIBUKA = false;
 
 // [nomor serdik, nama, sektor]
 var ANGGOTA = [
