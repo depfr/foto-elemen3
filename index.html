@@ -4,68 +4,103 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#7A1426">
 <title>Pilih Foto Elemen 3</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
 <style>
-:root{color-scheme:light;--studio:#e3e7e6;--navy:#18264a;--baret:#7a1426;--baret-tua:#5a0d1b;--magenta:#d9329b;--putih:#fff;--redup:#4d5a75}
+/* Palet dari seragam: baret, jas dinas, tali kehormatan, latar studio */
+:root{color-scheme:light;--baret:#7A1426;--baret-tua:#560C19;--navy:#18264A;--emas:#E9B23C;--studio:#EEF0EC;--putih:#fff;--redup:#55607A}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 body{margin:0;background:var(--studio);color:var(--navy);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
-h1,h2,.angka{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;margin:0}
+h1,h2{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.02;margin:0;text-wrap:balance}
 p{margin:0}
 button,input{font:inherit;color:inherit}
-button{min-height:44px;border:0;border-radius:6px;padding:0 18px;background:var(--navy);color:#fff;font-weight:600;cursor:pointer}
-button:disabled{opacity:.45;cursor:default}
-:focus-visible{outline:3px solid var(--magenta);outline-offset:2px}
+button{min-height:44px;border:0;border-radius:8px;padding:0 18px;background:var(--navy);color:#fff;font-weight:600;cursor:pointer;transition:background .15s,transform .1s}
+button:active{transform:scale(.97)}
+button:disabled{background:#D5D9DF;color:#5B6478;cursor:default;transform:none}
+:focus-visible{outline:3px solid var(--emas);outline-offset:2px}
 .isi{max-width:1240px;margin:auto;padding-inline:16px}
-.galat{color:#a3122b;font-weight:600}
+.utama{background:var(--emas);color:#2A1B00}
+.utama:not(:disabled):hover{background:#F3C158}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 /* masuk */
-#masuk{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px 16px;background:linear-gradient(var(--baret) 0 46%,var(--studio) 46%)}
-#masuk form{width:min(420px,100%);background:#fff;padding:32px 28px;border-radius:10px;display:grid;gap:18px;box-shadow:0 18px 40px #18264a33}
-#masuk h1{font-size:44px}
-#masuk label{font-weight:600}
-#nomor{width:100%;margin-top:8px;height:84px;border:2px solid var(--navy);border-radius:6px;background:#fff;text-align:center;font:700 56px "Barlow Condensed",sans-serif;letter-spacing:.18em;text-indent:.18em}
-#nomor::placeholder{color:#b9c0cd}
-#masuk button{min-height:52px;background:var(--baret);font-size:18px}
+#masuk{position:relative;min-height:100vh;min-height:100svh;display:grid;grid-template-rows:1fr auto;background:linear-gradient(var(--baret),var(--baret-tua));color:#fff;overflow:hidden}
+#form{align-self:center;justify-self:center;width:min(440px,100%);padding:36px 20px 28px;display:grid;gap:16px;text-align:center}
+#form h1{font-size:clamp(44px,12vw,64px)}
+#form label{font-weight:600;margin-top:10px}
+#nomor{display:block;width:100%;margin-top:8px;height:92px;border:0;border-radius:10px;background:#fff;color:var(--navy);text-align:center;font:700 62px "Barlow Condensed",sans-serif;letter-spacing:.2em;text-indent:.2em}
+#nomor::placeholder{color:#C3C9D4}
+#tombol-masuk{min-height:56px;font-size:19px}
+#galat-masuk{background:#fff;color:#A3122B;font-weight:600;border-radius:8px;padding:8px 12px}
+#barisan{display:block;overflow:visible;width:100%;height:clamp(150px,27vh,270px)}
 
-/* kepala */
-header{background:var(--baret);color:#fff;padding:22px 0 20px}
-header .isi{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
-header h1{font-size:clamp(32px,6vw,46px)}
-header button{background:transparent;box-shadow:inset 0 0 0 1.5px #ffffff99}
+/* kepala dan langkah */
+header{background:var(--baret);color:#fff;padding:20px 0 22px}
+header .isi{display:flex;gap:12px 24px;align-items:center;justify-content:space-between}
+header h1{font-size:clamp(34px,7vw,50px)}
+#keluar{flex:none;background:#ffffff1f}
 nav{position:sticky;top:0;z-index:5;background:var(--navy)}
-nav .isi{display:flex;gap:4px;overflow-x:auto}
-nav button{flex:none;background:none;border-radius:0;min-height:54px;padding:0 14px;color:#cfd6e6;border-bottom:4px solid transparent}
-nav button[aria-selected=true]{color:#fff;border-color:var(--magenta)}
+nav .isi{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-block:10px}
+nav button{display:flex;align-items:center;gap:10px;min-height:54px;padding:6px 12px;background:#ffffff14;color:#DDE2EE;text-align:left;line-height:1.15}
+nav button[aria-selected=true]{background:#fff;color:var(--navy)}
+nav i{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;font-style:normal;font-weight:700;box-shadow:inset 0 0 0 2px currentColor}
+nav .beres i{background:var(--emas);color:#2A1B00;box-shadow:none}
 
 /* foto */
-main{padding-block:22px 130px}
-.ket{margin-bottom:16px;max-width:68ch}
-.foto{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}
-figure{margin:0;background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 0 0 1px #18264a1f}
-figure.ya{box-shadow:0 0 0 4px var(--baret)}
-figure .lihat{display:block;width:100%;padding:0;border-radius:0;background:#cdd3d3;aspect-ratio:3/2}
-figure img{display:block;width:100%;height:100%;object-fit:cover}
-figcaption{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 8px 8px 14px}
-.pilih{background:#fff;color:var(--navy);box-shadow:inset 0 0 0 1.5px var(--navy)}
-.ya .pilih,.pilih.ya{background:var(--baret);color:#fff;box-shadow:none}
+main{padding-block:22px 170px}
+.ket{margin-bottom:16px;font-size:18px;font-weight:500}
+.foto{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+figure{position:relative;margin:0;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 1px 3px #18264a2b;transition:box-shadow .15s}
+.lihat{position:relative;display:block;width:100%;padding:0;border-radius:0;background:#CFD5D4;aspect-ratio:3/2;overflow:hidden}
+.lihat:active{transform:none}
+figure img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s}
+@media (hover:hover){.lihat:hover img{transform:scale(1.04)}figure:hover{box-shadow:0 8px 22px #18264a38}}
+figcaption{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 10px 10px 16px;font-weight:500}
+figure .pilih{background:#fff;box-shadow:inset 0 0 0 2px var(--navy);color:var(--navy)}
+figure.ya{box-shadow:0 0 0 5px var(--emas),0 10px 24px #18264a40}
+figure.ya::after{content:"";position:absolute;top:12px;right:12px;width:46px;height:46px;border-radius:50%;background:var(--emas) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232A1B00' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/28px no-repeat;pointer-events:none;animation:muncul .25s}
+@keyframes muncul{from{transform:scale(.3)}}
+figure.ya .pilih{background:var(--navy);color:#fff;box-shadow:none}
 
-/* bilah kirim */
-#bilah{position:fixed;inset:auto 0 0;z-index:6;background:#fff;box-shadow:0 -2px 14px #18264a2e;padding:12px 0 max(12px,env(safe-area-inset-bottom))}
-#bilah .isi{display:flex;align-items:center;justify-content:space-between;gap:14px}
-#bilah button{background:var(--baret);min-height:48px;flex:none}
+/* bilah bawah */
+#bilah{position:fixed;inset:auto 0 0;z-index:6;background:#fff;box-shadow:0 -4px 20px #18264a33;padding:10px 0 max(12px,env(safe-area-inset-bottom))}
+#bilah .isi{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px 16px}
+#slot{display:flex;gap:8px}
+#slot button{width:72px;height:48px;min-height:0;padding:0;border-radius:6px;overflow:hidden;background:var(--studio);color:var(--redup);font-size:13px;box-shadow:inset 0 0 0 1.5px #AEB6C4}
+#slot .ada{box-shadow:0 0 0 3px var(--emas)}
+#slot img{display:block;width:100%;height:100%;object-fit:cover}
+#kirim{min-height:50px;font-size:17px}
+#pesan{font-weight:500}
+.galat{color:#A3122B}
+@media(max-width:640px){
+  #bilah .isi{grid-template-columns:1fr auto;gap:8px}
+  #pesan{grid-column:1/-1;grid-row:1}
+  #slot button{width:54px;height:40px}#slot{gap:6px}
+  #kirim{padding-inline:14px;font-size:16px}
+}
 
 /* layar penuh */
-dialog{border:0;padding:0;background:#0d1426;color:#fff;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none}
-dialog[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
-dialog img{width:100%;height:100%;object-fit:contain}
-.kendali{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;padding:12px 12px max(12px,env(safe-area-inset-bottom));background:var(--navy)}
-.kendali button{background:#ffffff24}
-.kendali .pilih{background:#fff;color:var(--navy);box-shadow:none;min-width:130px}
-.kendali .pilih.ya{background:var(--baret);color:#fff}
-#nama-besar{flex-basis:100%;text-align:center}
+dialog{border:0;padding:0}
+#besar{background:#0E162C;color:#fff;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none}
+#besar[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
+#besar img{width:100%;height:100%;object-fit:contain}
+.kendali{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:min(560px,100%);margin:auto;padding:12px 12px max(14px,env(safe-area-inset-bottom))}
+.kendali button{background:#ffffff1f;padding-inline:4px}
+.kendali .pilih{background:var(--emas);color:#2A1B00}
+.kendali .pilih.ya{background:#fff;color:var(--navy)}
+#nama-besar{grid-column:1/-1;text-align:center}
+#tutup{position:absolute;top:12px;right:12px;background:#0E162CCC}
+
+/* selesai */
+#selesai{width:min(520px,calc(100vw - 32px));border-radius:16px;background:var(--baret);color:#fff;overflow:hidden;text-align:center}
+#selesai::backdrop{background:#0E162CCC}
+#selesai div{padding:34px 22px 26px;display:grid;gap:14px}
+#selesai h2{font-size:42px}
+#foto-selesai{display:grid!important;grid-template-columns:repeat(3,1fr);gap:10px!important;padding:6px 0!important}
+#foto-selesai img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:6px;box-shadow:0 0 0 3px var(--emas)}
 </style>
 </head>
 <body>
@@ -77,9 +112,25 @@ dialog img{width:100%;height:100%;object-fit:contain}
     <label for="nomor">Nomor serdik
       <input id="nomor" inputmode="numeric" autocomplete="off" maxlength="3" placeholder="000" required>
     </label>
-    <p id="galat-masuk" class="galat" role="alert" hidden></p>
-    <button id="tombol-masuk">Masuk</button>
+    <p id="galat-masuk" role="alert" hidden></p>
+    <button id="tombol-masuk" class="utama">Masuk</button>
   </form>
+  <svg id="barisan" viewBox="0 0 1200 250" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <g id="orang">
+        <path d="M-46 330V92q0-26 26-32l12-4h16l12 4q26 6 26 32v238z" fill="#18264A"/>
+        <path d="M22 60q24 6 24 32v238H24z" fill="#101B38"/>
+        <path d="M-12 57L0 92 12 57z" fill="#fff"/><path d="M-4 62h8l3 24-7 8-7-8z" fill="#0E162C"/>
+        <path d="M-44 76l20-13 6 5-22 15zM44 76L24 63l-6 5 22 15z" fill="#E9B23C"/>
+        <path d="M-8 40H8v18q-8 7-16 0z" fill="#B97F58"/>
+        <ellipse cy="28" rx="19" ry="23" fill="var(--k)"/>
+        <path d="M-21 18Q-24-8 4-11 34-12 35 6q0 9-10 9Q0 10-21 18z" fill="#A32238"/>
+        <path d="M4-11Q34-12 35 6q0 9-10 9-8-1-14-1Q24 4 4-11z" fill="#84182B"/>
+        <path d="M-21 18Q0 10 22 15v5Q0 15-21 23z" fill="#3D0812"/>
+        <circle cx="-9" cy="5" r="5" fill="#E9B23C"/>
+      </g>
+    </defs>
+  </svg>
 </div>
 
 <div id="ruang" hidden>
@@ -88,13 +139,17 @@ dialog img{width:100%;height:100%;object-fit:contain}
     <button id="keluar" type="button">Ganti nomor</button>
   </div></header>
   <nav><div class="isi" role="tablist">
-    <button id="tab-grup" role="tab" type="button"></button>
-    <button id="tab-sektor" role="tab" type="button"></button>
+    <button id="tab-grup" role="tab" type="button"><i></i><span></span></button>
+    <button id="tab-sektor" role="tab" type="button"><i></i><span></span></button>
   </div></nav>
   <main class="isi">
     <div id="galeri"><p class="ket" id="ket"></p><div class="foto" id="foto"></div></div>
   </main>
-  <div id="bilah"><div class="isi"><p id="pesan" role="status"></p><button id="kirim" type="button"></button></div></div>
+  <div id="bilah"><div class="isi">
+    <div id="slot"></div>
+    <p id="pesan" role="status"></p>
+    <button id="kirim" class="utama" type="button"></button>
+  </div></div>
 </div>
 
 <dialog id="besar" aria-label="Foto ukuran besar">
@@ -104,15 +159,27 @@ dialog img{width:100%;height:100%;object-fit:contain}
     <button id="mundur" type="button">Sebelumnya</button>
     <button id="pilih-besar" class="pilih" type="button"></button>
     <button id="maju" type="button">Berikutnya</button>
-    <button id="tutup" type="button">Tutup</button>
   </div>
+  <button id="tutup" type="button">Tutup</button>
 </dialog>
+
+<dialog id="selesai" aria-labelledby="judul-selesai"><div>
+  <h2 id="judul-selesai">Pilihan terkirim</h2>
+  <p id="teks-selesai"></p>
+  <div id="foto-selesai"></div>
+  <p>Masih bisa diganti selama pemilihan dibuka.</p>
+  <button id="tutup-selesai" class="utama" type="button">Selesai</button>
+</div></dialog>
 
 <script src="config.js?v=2"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
-let D = null, tab = 'grup', pilih = {grup: [], sektor: []}, posisi = 0, sibuk = false, terkirim = '';
+// Barisan 30 orang di halaman masuk
+$('barisan').insertAdjacentHTML('beforeend', [[16, 72, 60, 88], [14, 78, 93, 128]].map(([n, jarak, x, y], b) =>
+  Array.from({length: n}, (_, i) => `<use href="#orang" x="${x + i * jarak}" y="${y + (i * 7 + b * 3) % 5 * 3 - 60}" style="--k:${['#D69C72', '#C68A60', '#E0AC84'][(i * 5 + b) % 3]}"/>`).join('')).join(''));
+
+let D = null, tab = 'grup', pilih = {grup: [], sektor: []}, posisi = 0, sibuk = false, terkirim = '', lanjut = false;
 
 // Cari anggota dari nomor serdik (52 sama dengan 052)
 function masuk(nomor) {
@@ -136,6 +203,7 @@ const teksGalat = e => String(e && e.message || e).replace(/^(Exception|Error|Sc
 
 const nama = f => 'DSC0' + f.n;
 const daftar = () => tab === 'grup' ? D.grup : D.fotoSektor;
+const lain = () => tab === 'grup' ? 'sektor' : 'grup';
 const jatah = k => D.jatah[k];
 const kunciDraf = () => 'pilih-foto-' + D.nomor;
 const cap = () => JSON.stringify([pilih.grup, pilih.sektor].map(x => [...x].sort()));
@@ -201,8 +269,20 @@ function tombolPilih(b, n) {
 
 function segarkan(pesan) {
   const h = k => `${pilih[k].length}/${jatah(k)}`;
-  $('tab-grup').textContent = 'Foto grup ' + h('grup');
-  $('tab-sektor').textContent = `Foto sektor ${D.sektor} ` + h('sektor');
+  [['grup', 'Foto grup'], ['sektor', 'Foto sektor ' + D.sektor]].forEach(([k, judul], i) => {
+    const t = $('tab-' + k), beres = pilih[k].length === jatah(k);
+    t.classList.toggle('beres', beres);
+    t.firstChild.textContent = beres ? '✓' : i + 1;
+    t.lastChild.textContent = judul + ' ' + h(k);
+  });
+  $('slot').replaceChildren(...['grup', 'sektor'].flatMap(k => Array.from({length: jatah(k)}, (_, i) => {
+    const b = document.createElement('button'), f = (k === 'grup' ? D.grup : D.fotoSektor).find(x => x.n === pilih[k][i]);
+    b.type = 'button'; b.onclick = () => pindah(k);
+    if (f) { const g = new Image(); g.referrerPolicy = 'no-referrer'; pasang(g, f, 200); b.className = 'ada'; b.append(g); }
+    else b.textContent = k === 'grup' ? 'Grup' : 'Sektor';
+    b.setAttribute('aria-label', f ? `${nama(f)} terpilih` : `Foto ${k} belum dipilih`);
+    return b;
+  })));
   for (const t of ['grup', 'sektor']) $('tab-' + t).setAttribute('aria-selected', t === tab);
   {
     $('ket').textContent = `Pilih ${jatah(tab)} dari ${daftar().length} foto. Ketuk foto untuk memperbesar.`;
@@ -220,8 +300,9 @@ function segarkan(pesan) {
   const sama = terkirim && cap() === terkirim;
   const kurang = ['grup', 'sektor'].filter(k => pilih[k].length < jatah(k))
     .map(k => `${jatah(k) - pilih[k].length} foto ${k}`);
-  $('kirim').textContent = sibuk ? 'Mengirim…' : terkirim ? 'Kirim perubahan' : 'Kirim pilihan';
-  $('kirim').disabled = sibuk || !lengkap() || sama || !D.dibuka;
+  lanjut = !lengkap() && pilih[tab].length === jatah(tab) && D.dibuka;
+  $('kirim').textContent = sibuk ? 'Mengirim…' : lanjut ? 'Lanjut ke foto ' + lain() : terkirim ? 'Kirim perubahan' : 'Kirim pilihan';
+  $('kirim').disabled = sibuk || (!lanjut && !lengkap()) || sama || !D.dibuka;
   $('pesan').className = '';
   $('pesan').textContent = pesan || (!D.dibuka ? 'Pemilihan sudah ditutup.'
     : kurang.length ? 'Kurang ' + kurang.join(' dan ') + '.'
@@ -246,6 +327,7 @@ const geser = d => { buka((posisi + d + daftar().length) % daftar().length); };
 
 $('mundur').onclick = () => geser(-1);
 $('maju').onclick = () => geser(1);
+$('tutup-selesai').onclick = () => $('selesai').close();
 $('tutup').onclick = () => $('besar').close();
 $('pilih-besar').onclick = () => ubah(daftar()[posisi].n);
 $('besar').addEventListener('keydown', e => {
@@ -287,12 +369,18 @@ $('form').onsubmit = async e => {
 $('keluar').onclick = () => { if (sibuk) return; $('ruang').hidden = true; $('masuk').hidden = false; $('nomor').value = ''; $('nomor').focus(); };
 
 $('kirim').onclick = async () => {
+  if (lanjut) { pindah(lain()); return; }
   sibuk = true; segarkan();
   try {
     await simpan();
     terkirim = cap(); sibuk = false;
     try { localStorage.setItem('suara-foto-' + D.nomor, JSON.stringify(pilih)); localStorage.removeItem(kunciDraf()); } catch (e) {}
     segarkan('Terima kasih, pilihan Anda terkirim.');
+    $('teks-selesai').textContent = `Terima kasih, ${D.nama}. Ini foto pilihan Anda.`;
+    $('foto-selesai').replaceChildren(...[...D.grup, ...D.fotoSektor].filter(f => pilih.grup.includes(f.n) || pilih.sektor.includes(f.n)).map(f => {
+      const g = new Image(); g.referrerPolicy = 'no-referrer'; pasang(g, f, 400); return g;
+    }));
+    $('selesai').showModal();
   } catch (err) {
     sibuk = false; segarkan('Belum terkirim: ' + teksGalat(err)); $('pesan').className = 'galat';
   }
