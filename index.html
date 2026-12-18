@@ -66,17 +66,6 @@ dialog img{width:100%;height:100%;object-fit:contain}
 .kendali .pilih{background:#fff;color:var(--navy);box-shadow:none;min-width:130px}
 .kendali .pilih.ya{background:var(--baret);color:#fff}
 #nama-besar{flex-basis:100%;text-align:center}
-
-/* hasil */
-#hasil section{margin-top:34px}
-#hasil h2{font-size:30px;margin-bottom:4px}
-#hasil section p{margin-bottom:12px}
-.kemajuan{height:14px;background:#fff;border-radius:7px;overflow:hidden;margin:10px 0 6px}
-.kemajuan i{display:block;height:100%;background:var(--baret)}
-#hasil .angka{font-size:52px}
-.suara{font-weight:600}
-.seri .suara{color:#a3122b}
-a{color:inherit}
 </style>
 </head>
 <body>
@@ -101,11 +90,9 @@ a{color:inherit}
   <nav><div class="isi" role="tablist">
     <button id="tab-grup" role="tab" type="button"></button>
     <button id="tab-sektor" role="tab" type="button"></button>
-    <button id="tab-hasil" role="tab" type="button">Hasil</button>
   </div></nav>
   <main class="isi">
     <div id="galeri"><p class="ket" id="ket"></p><div class="foto" id="foto"></div></div>
-    <div id="hasil" hidden></div>
   </main>
   <div id="bilah"><div class="isi"><p id="pesan" role="status"></p><button id="kirim" type="button"></button></div></div>
 </div>
@@ -127,16 +114,23 @@ a{color:inherit}
 const $ = id => document.getElementById(id);
 let D = null, tab = 'grup', pilih = {grup: [], sektor: []}, posisi = 0, sibuk = false, terkirim = '';
 
-// Panggil server Google Apps Script. Tanpa header khusus agar tidak perlu izin CORS tambahan.
-async function server(aksi, ...arg) {
-  if (!/^https:\/\//.test(window.ALAMAT_SERVER || '')) throw new Error('Halaman ini belum terhubung ke Google Sheet.');
-  let j;
+// Cari anggota dari nomor serdik (52 sama dengan 052)
+function masuk(nomor) {
+  const n = String(nomor).replace(/\D/g, '').padStart(3, '0');
+  const a = ANGGOTA.find(x => x[0] === n);
+  if (!a) throw new Error('Nomor serdik tidak terdaftar di Elemen 3.');
+  const daftar = ([awal, akhir]) => Object.keys(FOTO).map(Number).filter(x => x >= awal && x <= akhir).map(x => ({n: x, id: FOTO[x]}));
+  let suara = null;
+  try { suara = JSON.parse(localStorage.getItem('suara-foto-' + n)); } catch (e) {}
+  return {nomor: n, nama: a[1], sektor: a[2], jatah: JATAH, dibuka: DIBUKA, grup: daftar(RENTANG[0]), fotoSektor: daftar(RENTANG[a[2]]), suara};
+}
+
+// Kirim ke Google Form, format: serdik|foto grup|foto sektor,foto sektor
+async function simpan() {
+  const isi = [D.nomor, pilih.grup.join(','), [...pilih.sektor].sort().join(',')].join('|');
   try {
-    const r = await fetch(window.ALAMAT_SERVER, {method: 'POST', body: JSON.stringify({aksi, arg})});
-    j = await r.json();
-  } catch (e) { throw new Error('Koneksi ke server gagal. Coba lagi.'); }
-  if (j.galat) throw new Error(j.galat);
-  return j.data;
+    await fetch(FORM.alamat, {method: 'POST', mode: 'no-cors', body: new URLSearchParams({[FORM.kolom]: isi})});
+  } catch (e) { throw new Error('koneksi gagal. Coba lagi.'); }
 }
 const teksGalat = e => String(e && e.message || e).replace(/^(Exception|Error|ScriptError):\s*/i, '') || 'Koneksi gagal. Coba lagi.';
 
@@ -209,10 +203,8 @@ function segarkan(pesan) {
   const h = k => `${pilih[k].length}/${jatah(k)}`;
   $('tab-grup').textContent = 'Foto grup ' + h('grup');
   $('tab-sektor').textContent = `Foto sektor ${D.sektor} ` + h('sektor');
-  $('tab-hasil').hidden = !D.hasil;
-  for (const t of ['grup', 'sektor', 'hasil']) $('tab-' + t).setAttribute('aria-selected', t === tab);
-  $('galeri').hidden = tab === 'hasil'; $('hasil').hidden = tab !== 'hasil';
-  if (tab !== 'hasil') {
+  for (const t of ['grup', 'sektor']) $('tab-' + t).setAttribute('aria-selected', t === tab);
+  {
     $('ket').textContent = `Pilih ${jatah(tab)} dari ${daftar().length} foto. Ketuk foto untuk memperbesar.`;
     for (const fig of $('foto').children) {
       const n = +fig.dataset.n;
@@ -233,60 +225,24 @@ function segarkan(pesan) {
   $('pesan').className = '';
   $('pesan').textContent = pesan || (!D.dibuka ? 'Pemilihan sudah ditutup.'
     : kurang.length ? 'Kurang ' + kurang.join(' dan ') + '.'
-    : sama ? 'Pilihan Anda sudah tersimpan.' : 'Pilihan lengkap. Silakan kirim.');
+    : sama ? 'Pilihan Anda sudah terkirim.' : 'Pilihan lengkap. Silakan kirim.');
 }
 
 function pindah(t) {
   tab = t;
-  if (t === 'hasil') gambarHasil(); else gambarGaleri();
+  gambarGaleri();
   segarkan(); scrollTo(0, 0);
 }
 
-function gambarHasil() {
-  const H = D.hasil, wadah = $('hasil');
-  wadah.replaceChildren();
-  const atas = document.createElement('div');
-  atas.innerHTML = '<p class="angka"></p><div class="kemajuan"><i></i></div><p></p>';
-  atas.querySelector('.angka').textContent = `${H.sudah} dari ${H.total} sudah memilih`;
-  atas.querySelector('i').style.width = H.sudah / H.total * 100 + '%';
-  atas.lastChild.textContent = D.dibuka ? 'Hasil masih bisa berubah selama pemilihan dibuka.' : 'Hasil akhir.';
-  const ulang = document.createElement('button');
-  ulang.type = 'button'; ulang.textContent = 'Perbarui hasil'; ulang.style.marginTop = '12px';
-  ulang.onclick = async () => {
-    ulang.disabled = true;
-    try { D.hasil = await server('lihatHasil', D.nomor); if (tab === 'hasil') gambarHasil(); }
-    catch (e) { ulang.disabled = false; segarkan(teksGalat(e)); }
-  };
-  atas.append(ulang); wadah.append(atas);
-  for (const k of H.kategori) {
-    const s = document.createElement('section');
-    const h = document.createElement('h2'); h.textContent = k.sektor ? 'Sektor ' + k.sektor : 'Foto grup';
-    const p = document.createElement('p');
-    p.textContent = !k.foto.length ? 'Belum ada suara.'
-      : `Diambil ${k.jatah} foto dengan suara terbanyak. ${k.pemilih} orang sudah memilih.` + (k.seri ? ' Ada suara seri di posisi terakhir.' : '');
-    const g = document.createElement('div'); g.className = 'foto';
-    for (const f of k.foto) {
-      const {fig, lihat, cap} = kartu(f);
-      lihat.onclick = () => buka(0, f);
-      fig.classList.toggle('seri', f.seri);
-      const v = document.createElement('span'); v.className = 'suara';
-      v.textContent = f.suara + ' suara' + (f.seri ? ', seri' : '');
-      cap.append(v); cap.style.paddingRight = '14px'; g.append(fig);
-    }
-    s.append(h, p, g); wadah.append(s);
-  }
-}
-
-function buka(i, satu) {
+function buka(i) {
   posisi = i;
-  const f = satu || daftar()[i];
-  for (const id of ['mundur', 'maju', 'pilih-besar']) $(id).hidden = !!satu;
+  const f = daftar()[i];
   $('gambar-besar').removeAttribute('src');
   pasang($('gambar-besar'), f, 1600);
   if (!$('besar').open) $('besar').showModal();
-  if (satu) $('nama-besar').textContent = `${nama(f)}, ${f.suara} suara`; else segarkan();
+  segarkan();
 }
-const geser = d => { if (tab !== 'hasil') buka((posisi + d + daftar().length) % daftar().length); };
+const geser = d => { buka((posisi + d + daftar().length) % daftar().length); };
 
 $('mundur').onclick = () => geser(-1);
 $('maju').onclick = () => geser(1);
@@ -304,13 +260,13 @@ $('gambar-besar').addEventListener('touchend', e => {
   if (Math.abs(d) > 60) geser(d < 0 ? 1 : -1);
 }, {passive: true});
 
-for (const t of ['grup', 'sektor', 'hasil']) $('tab-' + t).onclick = () => pindah(t);
+for (const t of ['grup', 'sektor']) $('tab-' + t).onclick = () => pindah(t);
 
 $('form').onsubmit = async e => {
   e.preventDefault();
   const b = $('tombol-masuk'); b.disabled = true; b.textContent = 'Memeriksa…'; $('galat-masuk').hidden = true;
   try {
-    D = await server('masuk', $('nomor').value);
+    D = masuk($('nomor').value);
     pilih = {grup: [], sektor: []}; terkirim = '';
     if (D.suara) { pilih = {grup: [...D.suara.grup], sektor: [...D.suara.sektor]}; terkirim = cap(); }
     else try {
@@ -321,7 +277,7 @@ $('form').onsubmit = async e => {
     $('salam').textContent = 'Halo, ' + D.nama;
     $('rincian').textContent = `Serdik ${D.nomor}, Sektor ${D.sektor}`;
     $('masuk').hidden = true; $('ruang').hidden = false;
-    pindah(D.dibuka ? 'grup' : 'hasil');
+    pindah('grup');
   } catch (err) {
     $('galat-masuk').textContent = teksGalat(err); $('galat-masuk').hidden = false;
   }
@@ -333,11 +289,10 @@ $('keluar').onclick = () => { if (sibuk) return; $('ruang').hidden = true; $('ma
 $('kirim').onclick = async () => {
   sibuk = true; segarkan();
   try {
-    D.hasil = await server('simpan', D.nomor, pilih.grup, pilih.sektor);
+    await simpan();
     terkirim = cap(); sibuk = false;
-    try { localStorage.removeItem(kunciDraf()); } catch (e) {}
-    pindah('hasil');
-    segarkan('Terima kasih, pilihan Anda tersimpan.');
+    try { localStorage.setItem('suara-foto-' + D.nomor, JSON.stringify(pilih)); localStorage.removeItem(kunciDraf()); } catch (e) {}
+    segarkan('Terima kasih, pilihan Anda terkirim.');
   } catch (err) {
     sibuk = false; segarkan('Belum terkirim: ' + teksGalat(err)); $('pesan').className = 'galat';
   }
