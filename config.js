@@ -5,7 +5,7 @@ var FORM = {
 };
 
 // Jumlah foto yang dipilih tiap orang
-var JATAH = { grup: 1, sektor: 2 };
+var JATAH = { grup: 5, sektor: 2 };
 
 // Ubah menjadi false untuk menutup pemilihan
 var DIBUKA = true;
