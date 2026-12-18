@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pilih Foto Elemen 3</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--studio:#e3e7e6;--navy:#18264a;--baret:#7a1426;--baret-tua:#5a0d1b;--magenta:#d9329b;--putih:#fff;--redup:#4d5a75}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--studio);color:var(--navy);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.angka{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;margin:0}
+p{margin:0}
+button,input{font:inherit;color:inherit}
+button{min-height:44px;border:0;border-radius:6px;padding:0 18px;background:var(--navy);color:#fff;font-weight:600;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--magenta);outline-offset:2px}
+.isi{max-width:1240px;margin:auto;padding-inline:16px}
+.galat{color:#a3122b;font-weight:600}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* masuk */
+#masuk{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px 16px;background:linear-gradient(var(--baret) 0 46%,var(--studio) 46%)}
+#masuk form{width:min(420px,100%);background:#fff;padding:32px 28px;border-radius:10px;display:grid;gap:18px;box-shadow:0 18px 40px #18264a33}
+#masuk h1{font-size:44px}
+#masuk label{font-weight:600}
+#nomor{width:100%;margin-top:8px;height:84px;border:2px solid var(--navy);border-radius:6px;background:#fff;text-align:center;font:700 56px "Barlow Condensed",sans-serif;letter-spacing:.18em;text-indent:.18em}
+#nomor::placeholder{color:#b9c0cd}
+#masuk button{min-height:52px;background:var(--baret);font-size:18px}
+
+/* kepala */
+header{background:var(--baret);color:#fff;padding:22px 0 20px}
+header .isi{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+header h1{font-size:clamp(32px,6vw,46px)}
+header button{background:transparent;box-shadow:inset 0 0 0 1.5px #ffffff99}
+nav{position:sticky;top:0;z-index:5;background:var(--navy)}
+nav .isi{display:flex;gap:4px;overflow-x:auto}
+nav button{flex:none;background:none;border-radius:0;min-height:54px;padding:0 14px;color:#cfd6e6;border-bottom:4px solid transparent}
+nav button[aria-selected=true]{color:#fff;border-color:var(--magenta)}
+
+/* foto */
+main{padding-block:22px 130px}
+.ket{margin-bottom:16px;max-width:68ch}
+.foto{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}
+figure{margin:0;background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 0 0 1px #18264a1f}
+figure.ya{box-shadow:0 0 0 4px var(--baret)}
+figure .lihat{display:block;width:100%;padding:0;border-radius:0;background:#cdd3d3;aspect-ratio:3/2}
+figure img{display:block;width:100%;height:100%;object-fit:cover}
+figcaption{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 8px 8px 14px}
+.pilih{background:#fff;color:var(--navy);box-shadow:inset 0 0 0 1.5px var(--navy)}
+.ya .pilih,.pilih.ya{background:var(--baret);color:#fff;box-shadow:none}
+
+/* bilah kirim */
+#bilah{position:fixed;inset:auto 0 0;z-index:6;background:#fff;box-shadow:0 -2px 14px #18264a2e;padding:12px 0 max(12px,env(safe-area-inset-bottom))}
+#bilah .isi{display:flex;align-items:center;justify-content:space-between;gap:14px}
+#bilah button{background:var(--baret);min-height:48px;flex:none}
+
+/* layar penuh */
+dialog{border:0;padding:0;background:#0d1426;color:#fff;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none}
+dialog[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
+dialog img{width:100%;height:100%;object-fit:contain}
+.kendali{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;padding:12px 12px max(12px,env(safe-area-inset-bottom));background:var(--navy)}
+.kendali button{background:#ffffff24}
+.kendali .pilih{background:#fff;color:var(--navy);box-shadow:none;min-width:130px}
+.kendali .pilih.ya{background:var(--baret);color:#fff}
+#nama-besar{flex-basis:100%;text-align:center}
+
+/* hasil */
+#hasil section{margin-top:34px}
+#hasil h2{font-size:30px;margin-bottom:4px}
+#hasil section p{margin-bottom:12px}
+.kemajuan{height:14px;background:#fff;border-radius:7px;overflow:hidden;margin:10px 0 6px}
+.kemajuan i{display:block;height:100%;background:var(--baret)}
+#hasil .angka{font-size:52px}
+.suara{font-weight:600}
+.seri .suara{color:#a3122b}
+a{color:inherit}
+</style>
+</head>
+<body>
+
+<div id="masuk">
+  <form id="form">
+    <h1>Pilih foto terbaik Elemen 3</h1>
+    <p>Pilih 1 foto grup dan 2 foto sektor Anda.</p>
+    <label for="nomor">Nomor serdik
+      <input id="nomor" inputmode="numeric" autocomplete="off" maxlength="3" placeholder="000" required>
+    </label>
+    <p id="galat-masuk" class="galat" role="alert" hidden></p>
+    <button id="tombol-masuk">Masuk</button>
+  </form>
+</div>
+
+<div id="ruang" hidden>
+  <header><div class="isi">
+    <div><h1 id="salam"></h1><p id="rincian"></p></div>
+    <button id="keluar" type="button">Ganti nomor</button>
+  </div></header>
+  <nav><div class="isi" role="tablist">
+    <button id="tab-grup" role="tab" type="button"></button>
+    <button id="tab-sektor" role="tab" type="button"></button>
+    <button id="tab-hasil" role="tab" type="button">Hasil</button>
+  </div></nav>
+  <main class="isi">
+    <div id="galeri"><p class="ket" id="ket"></p><div class="foto" id="foto"></div></div>
+    <div id="hasil" hidden></div>
+  </main>
+  <div id="bilah"><div class="isi"><p id="pesan" role="status"></p><button id="kirim" type="button"></button></div></div>
+</div>
+
+<dialog id="besar" aria-label="Foto ukuran besar">
+  <img id="gambar-besar" alt="" referrerpolicy="no-referrer">
+  <div class="kendali">
+    <span id="nama-besar"></span>
+    <button id="mundur" type="button">Sebelumnya</button>
+    <button id="pilih-besar" class="pilih" type="button"></button>
+    <button id="maju" type="button">Berikutnya</button>
+    <button id="tutup" type="button">Tutup</button>
+  </div>
+</dialog>
+
+<script src="config.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+let D = null, tab = 'grup', pilih = {grup: [], sektor: []}, posisi = 0, sibuk = false, terkirim = '';
+
+// Panggil server Google Apps Script. Tanpa header khusus agar tidak perlu izin CORS tambahan.
+async function server(aksi, ...arg) {
+  if (!/^https:\/\//.test(window.ALAMAT_SERVER || '')) throw new Error('Halaman ini belum terhubung ke Google Sheet.');
+  let j;
+  try {
+    const r = await fetch(window.ALAMAT_SERVER, {method: 'POST', body: JSON.stringify({aksi, arg})});
+    j = await r.json();
+  } catch (e) { throw new Error('Koneksi ke server gagal. Coba lagi.'); }
+  if (j.galat) throw new Error(j.galat);
+  return j.data;
+}
+const teksGalat = e => String(e && e.message || e).replace(/^(Exception|Error|ScriptError):\s*/i, '') || 'Koneksi gagal. Coba lagi.';
+
+const nama = f => 'DSC0' + f.n;
+const daftar = () => tab === 'grup' ? D.grup : D.fotoSektor;
+const jatah = k => D.jatah[k];
+const kunciDraf = () => 'pilih-foto-' + D.nomor;
+const cap = () => JSON.stringify([pilih.grup, pilih.sektor].map(x => [...x].sort()));
+const lengkap = () => ['grup', 'sektor'].every(k => pilih[k].length === jatah(k));
+
+// Alamat gambar, dengan cadangan bila yang pertama gagal
+function pasang(img, f, lebar) {
+  const alamat = [
+    `https://lh3.googleusercontent.com/d/${f.id}=w${lebar}`,
+    `https://drive.google.com/thumbnail?id=${f.id}&sz=w${lebar}`
+  ];
+  let ke = 0;
+  img.onerror = () => {
+    ke++;
+    if (ke < 6) setTimeout(() => { if (img.dataset.n == f.n) img.src = alamat[ke % 2]; }, ke * 900);
+  };
+  img.dataset.n = f.n;
+  img.alt = 'Foto ' + nama(f);
+  img.src = alamat[0];
+}
+
+function kartu(f) {
+  const fig = document.createElement('figure');
+  const lihat = document.createElement('button');
+  lihat.type = 'button'; lihat.className = 'lihat'; lihat.setAttribute('aria-label', 'Perbesar ' + nama(f));
+  const img = new Image(); img.loading = 'lazy'; img.referrerPolicy = 'no-referrer';
+  pasang(img, f, 800); lihat.append(img);
+  const cap = document.createElement('figcaption');
+  const s = document.createElement('span'); s.textContent = nama(f); cap.append(s);
+  fig.append(lihat, cap);
+  return {fig, lihat, cap};
+}
+
+function gambarGaleri() {
+  $('foto').replaceChildren(...daftar().map((f, i) => {
+    const {fig, lihat, cap} = kartu(f);
+    fig.dataset.n = f.n;
+    lihat.onclick = () => buka(i);
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'pilih'; b.onclick = () => ubah(f.n);
+    cap.append(b);
+    return fig;
+  }));
+}
+
+function ubah(n) {
+  if (sibuk || !D.dibuka) return;
+  const p = pilih[tab], i = p.indexOf(n);
+  if (i >= 0) p.splice(i, 1);
+  else if (jatah(tab) === 1) p.splice(0, 1, n);
+  else if (p.length < jatah(tab)) p.push(n);
+  else { segarkan(`Sudah ${jatah(tab)} foto. Batalkan salah satu dulu untuk mengganti.`); return; }
+  try { localStorage.setItem(kunciDraf(), JSON.stringify(pilih)); } catch (e) {}
+  segarkan();
+}
+
+function tombolPilih(b, n) {
+  const ya = pilih[tab].includes(n);
+  b.classList.toggle('ya', ya); b.setAttribute('aria-pressed', ya);
+  b.textContent = ya ? 'Terpilih' : 'Pilih';
+  b.disabled = !D.dibuka;
+}
+
+function segarkan(pesan) {
+  const h = k => `${pilih[k].length}/${jatah(k)}`;
+  $('tab-grup').textContent = 'Foto grup ' + h('grup');
+  $('tab-sektor').textContent = `Foto sektor ${D.sektor} ` + h('sektor');
+  $('tab-hasil').hidden = !D.hasil;
+  for (const t of ['grup', 'sektor', 'hasil']) $('tab-' + t).setAttribute('aria-selected', t === tab);
+  $('galeri').hidden = tab === 'hasil'; $('hasil').hidden = tab !== 'hasil';
+  if (tab !== 'hasil') {
+    $('ket').textContent = `Pilih ${jatah(tab)} dari ${daftar().length} foto. Ketuk foto untuk memperbesar.`;
+    for (const fig of $('foto').children) {
+      const n = +fig.dataset.n;
+      fig.classList.toggle('ya', pilih[tab].includes(n));
+      tombolPilih(fig.querySelector('.pilih'), n);
+    }
+    if ($('besar').open) {
+      const f = daftar()[posisi];
+      tombolPilih($('pilih-besar'), f.n);
+      $('nama-besar').textContent = pesan || `${nama(f)}, foto ${posisi + 1} dari ${daftar().length}, terpilih ${h(tab)}`;
+    }
+  }
+  const sama = terkirim && cap() === terkirim;
+  const kurang = ['grup', 'sektor'].filter(k => pilih[k].length < jatah(k))
+    .map(k => `${jatah(k) - pilih[k].length} foto ${k}`);
+  $('kirim').textContent = sibuk ? 'Mengirim…' : terkirim ? 'Kirim perubahan' : 'Kirim pilihan';
+  $('kirim').disabled = sibuk || !lengkap() || sama || !D.dibuka;
+  $('pesan').className = '';
+  $('pesan').textContent = pesan || (!D.dibuka ? 'Pemilihan sudah ditutup.'
+    : kurang.length ? 'Kurang ' + kurang.join(' dan ') + '.'
+    : sama ? 'Pilihan Anda sudah tersimpan.' : 'Pilihan lengkap. Silakan kirim.');
+}
+
+function pindah(t) {
+  tab = t;
+  if (t === 'hasil') gambarHasil(); else gambarGaleri();
+  segarkan(); scrollTo(0, 0);
+}
+
+function gambarHasil() {
+  const H = D.hasil, wadah = $('hasil');
+  wadah.replaceChildren();
+  const atas = document.createElement('div');
+  atas.innerHTML = '<p class="angka"></p><div class="kemajuan"><i></i></div><p></p>';
+  atas.querySelector('.angka').textContent = `${H.sudah} dari ${H.total} sudah memilih`;
+  atas.querySelector('i').style.width = H.sudah / H.total * 100 + '%';
+  atas.lastChild.textContent = D.dibuka ? 'Hasil masih bisa berubah selama pemilihan dibuka.' : 'Hasil akhir.';
+  const ulang = document.createElement('button');
+  ulang.type = 'button'; ulang.textContent = 'Perbarui hasil'; ulang.style.marginTop = '12px';
+  ulang.onclick = async () => {
+    ulang.disabled = true;
+    try { D.hasil = await server('lihatHasil', D.nomor); if (tab === 'hasil') gambarHasil(); }
+    catch (e) { ulang.disabled = false; segarkan(teksGalat(e)); }
+  };
+  atas.append(ulang); wadah.append(atas);
+  for (const k of H.kategori) {
+    const s = document.createElement('section');
+    const h = document.createElement('h2'); h.textContent = k.sektor ? 'Sektor ' + k.sektor : 'Foto grup';
+    const p = document.createElement('p');
+    p.textContent = !k.foto.length ? 'Belum ada suara.'
+      : `Diambil ${k.jatah} foto dengan suara terbanyak. ${k.pemilih} orang sudah memilih.` + (k.seri ? ' Ada suara seri di posisi terakhir.' : '');
+    const g = document.createElement('div'); g.className = 'foto';
+    for (const f of k.foto) {
+      const {fig, lihat, cap} = kartu(f);
+      lihat.onclick = () => buka(0, f);
+      fig.classList.toggle('seri', f.seri);
+      const v = document.createElement('span'); v.className = 'suara';
+      v.textContent = f.suara + ' suara' + (f.seri ? ', seri' : '');
+      cap.append(v); cap.style.paddingRight = '14px'; g.append(fig);
+    }
+    s.append(h, p, g); wadah.append(s);
+  }
+}
+
+function buka(i, satu) {
+  posisi = i;
+  const f = satu || daftar()[i];
+  for (const id of ['mundur', 'maju', 'pilih-besar']) $(id).hidden = !!satu;
+  $('gambar-besar').removeAttribute('src');
+  pasang($('gambar-besar'), f, 1600);
+  if (!$('besar').open) $('besar').showModal();
+  if (satu) $('nama-besar').textContent = `${nama(f)}, ${f.suara} suara`; else segarkan();
+}
+const geser = d => { if (tab !== 'hasil') buka((posisi + d + daftar().length) % daftar().length); };
+
+$('mundur').onclick = () => geser(-1);
+$('maju').onclick = () => geser(1);
+$('tutup').onclick = () => $('besar').close();
+$('pilih-besar').onclick = () => ubah(daftar()[posisi].n);
+$('besar').addEventListener('keydown', e => {
+  if (e.key === 'ArrowLeft') geser(-1);
+  if (e.key === 'ArrowRight') geser(1);
+});
+let x0 = null;
+$('gambar-besar').addEventListener('touchstart', e => { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; }, {passive: true});
+$('gambar-besar').addEventListener('touchend', e => {
+  if (x0 === null) return;
+  const d = e.changedTouches[0].clientX - x0; x0 = null;
+  if (Math.abs(d) > 60) geser(d < 0 ? 1 : -1);
+}, {passive: true});
+
+for (const t of ['grup', 'sektor', 'hasil']) $('tab-' + t).onclick = () => pindah(t);
+
+$('form').onsubmit = async e => {
+  e.preventDefault();
+  const b = $('tombol-masuk'); b.disabled = true; b.textContent = 'Memeriksa…'; $('galat-masuk').hidden = true;
+  try {
+    D = await server('masuk', $('nomor').value);
+    pilih = {grup: [], sektor: []}; terkirim = '';
+    if (D.suara) { pilih = {grup: [...D.suara.grup], sektor: [...D.suara.sektor]}; terkirim = cap(); }
+    else try {
+      const d = JSON.parse(localStorage.getItem(kunciDraf()));
+      const sah = (p, l, j) => (Array.isArray(p) ? p : []).filter(n => l.some(f => f.n === n)).slice(0, j);
+      if (d) pilih = {grup: sah(d.grup, D.grup, jatah('grup')), sektor: sah(d.sektor, D.fotoSektor, jatah('sektor'))};
+    } catch (e) {}
+    $('salam').textContent = 'Halo, ' + D.nama;
+    $('rincian').textContent = `Serdik ${D.nomor}, Sektor ${D.sektor}`;
+    $('masuk').hidden = true; $('ruang').hidden = false;
+    pindah(D.dibuka ? 'grup' : 'hasil');
+  } catch (err) {
+    $('galat-masuk').textContent = teksGalat(err); $('galat-masuk').hidden = false;
+  }
+  b.disabled = false; b.textContent = 'Masuk';
+};
+
+$('keluar').onclick = () => { if (sibuk) return; $('ruang').hidden = true; $('masuk').hidden = false; $('nomor').value = ''; $('nomor').focus(); };
+
+$('kirim').onclick = async () => {
+  sibuk = true; segarkan();
+  try {
+    D.hasil = await server('simpan', D.nomor, pilih.grup, pilih.sektor);
+    terkirim = cap(); sibuk = false;
+    try { localStorage.removeItem(kunciDraf()); } catch (e) {}
+    pindah('hasil');
+    segarkan('Terima kasih, pilihan Anda tersimpan.');
+  } catch (err) {
+    sibuk = false; segarkan('Belum terkirim: ' + teksGalat(err)); $('pesan').className = 'galat';
+  }
+};
+}
+</script>
+</body>
+</html>
